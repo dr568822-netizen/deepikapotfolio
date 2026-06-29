@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deepika R - Full Stack Developer Portfolio. A premium showcase of web development projects, skills, certifications, and achievements.">
+  <meta name="keywords" content="Deepika R, Full Stack Developer, Portfolio, BCA Graduate, Web Developer, Yeshwanthpur, Bengaluru">
+  <meta name="author" content="Deepika R">
+  <title>Deepika R | Premium Full Stack Developer Portfolio</title>
+  
+  <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  
+  <!-- Custom Interactive Cursor -->
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="custom-cursor-outline" id="cursorOutline"></div>
+
+  <!-- Background Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Glowing Background Blobs -->
+  <div class="gradient-blob blob-1"></div>
+  <div class="gradient-blob blob-2"></div>
+  <div class="gradient-blob blob-3"></div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="scroll-progress-container">
+      <div class="scroll-progress-bar" id="scrollProgress"></div>
+    </div>
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <span class="logo-accent">&lt;</span>Deepika<span class="logo-accent">.R /&gt;</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#certifications" class="nav-link">Certifications</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Theme Switcher Toggle Button -->
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button class="hamburger-menu" id="hamburger" aria-label="Open mobile navigation menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main>
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-container container">
+        <div class="hero-content">
+          <div class="greeting-badge">
+            <span class="pulse-dot"></span>
+            <span>Available for Opportunities</span>
+          </div>
+          <h1 class="hero-title">
+            Hi, I'm <br>
+            <span class="animated-name">Deepika R</span>
+          </h1>
+          <h2 class="hero-subtitle">
+            I am a <span class="typing-text" id="typingText"></span><span class="cursor-blink">|</span>
+          </h2>
+          <p class="hero-intro">
+            A motivated and enthusiastic BCA graduate specializing in building premium, responsive, and scalable web applications. Passionate about turning complex ideas into clean, interactive user experiences.
+          </p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary ripple">
+              <span>Hire Me</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </a>
+            <a href="resume.html" target="_blank" class="btn btn-secondary ripple">
+              <span>View Resume</span>
+              <i class="fa-solid fa-download"></i>
+            </a>
+            <a href="#projects" class="btn btn-outline ripple">
+              <span>My Projects</span>
+              <i class="fa-solid fa-arrow-down-long"></i>
+            </a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper">
+          <div class="glass-avatar-card">
+            <div class="avatar-glow"></div>
+            <img src="assets/avatar.jpg" alt="Deepika R - Developer Avatar" class="avatar-image">
+            <div class="avatar-badge badge-1">
+              <i class="fa-brands fa-node-js icon-green"></i>
+              <span>Node.js</span>
+            </div>
+            <div class="avatar-badge badge-2">
+              <i class="fa-brands fa-react icon-cyan"></i>
+              <span>React</span>
+            </div>
+            <div class="avatar-badge badge-3">
+              <i class="fa-brands fa-js-square icon-yellow"></i>
+              <span>JavaScript</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-indicator" aria-label="Scroll down to about section">
+        <div class="mouse-icon">
+          <span class="wheel"></span>
+        </div>
+        <span class="scroll-text">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">My Journey & Drive</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-info-card glass-card">
+            <h3>Professional Summary</h3>
+            <p>
+              As a recent graduate in Computer Applications, I have consolidated a strong foundation in modern software engineering principles and web development practices. I enjoy bridging the gap between front-end aesthetics and back-end logic, constantly striving for pixel-perfect implementation and optimized workflows.
+            </p>
+            <p>
+              I thrive on challenges, problem-solving, and continuous learning. Whether it is tuning queries in MongoDB, organizing server structure in Node.js, or styling dynamic views with modern CSS, I dedicate my focus to crafting high-performance code.
+            </p>
+            
+            <div class="personal-details-grid">
+              <div class="detail-item">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                  <span class="detail-label">Email</span>
+                  <a href="mailto:deepa@gmail.com" class="detail-val">deepa@gmail.com</a>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                  <span class="detail-label">Phone</span>
+                  <span class="detail-val">+91 123456789</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                  <span class="detail-label">Location</span>
+                  <span class="detail-val">Karnataka, India</span>
+                </div>
+              </div>
+              <div class="detail-item">
+                <i class="fa-solid fa-language"></i>
+                <div>
+                  <span class="detail-label">Languages</span>
+                  <span class="detail-val">English, Kannada, Hindi</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-stats-container">
+            <div class="stat-card glass-card ripple">
+              <div class="stat-icon-box bg-purple">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div class="stat-number-box">
+                <span class="stat-number" data-count="7.70">0.00</span>
+                <span class="stat-suffix"></span>
+              </div>
+              <p class="stat-title">BCA Graduation CGPA</p>
+            </div>
+
+            <div class="stat-card glass-card ripple">
+              <div class="stat-icon-box bg-cyan">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="stat-number-box">
+                <span class="stat-number" data-count="5">0</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <p class="stat-title">Projects Built</p>
+            </div>
+
+            <div class="stat-card glass-card ripple">
+              <div class="stat-icon-box bg-green">
+                <i class="fa-solid fa-certificate"></i>
+              </div>
+              <div class="stat-number-box">
+                <span class="stat-number" data-count="4">0</span>
+                <span class="stat-suffix">+</span>
+              </div>
+              <p class="stat-title">Certificates Earned</p>
+            </div>
+
+            <div class="stat-card glass-card ripple">
+              <div class="stat-icon-box bg-orange">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div class="stat-number-box">
+                <span class="stat-number" data-count="2024">0</span>
+              </div>
+              <p class="stat-title">Year of Graduation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Expertise</span>
+          <h2 class="section-title">Technical Toolbelt</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <!-- Filter tabs for Skills -->
+        <div class="skills-filter">
+          <button class="filter-btn active" data-filter="all">All Skills</button>
+          <button class="filter-btn" data-filter="frontend">Frontend</button>
+          <button class="filter-btn" data-filter="backend">Backend</button>
+          <button class="filter-btn" data-filter="database">Database</button>
+          <button class="filter-btn" data-filter="tools">Tools & Concepts</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- HTML5 -->
+          <div class="skill-card glass-card" data-category="frontend">
+            <div class="skill-header">
+              <i class="fa-brands fa-html5 skill-icon html-color"></i>
+              <span class="skill-name">HTML5</span>
+              <span class="skill-percent">95%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 95%;"></div>
+            </div>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="skill-card glass-card" data-category="frontend">
+            <div class="skill-header">
+              <i class="fa-brands fa-css3-alt skill-icon css-color"></i>
+              <span class="skill-name">CSS3</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="skill-card glass-card" data-category="frontend">
+            <div class="skill-header">
+              <i class="fa-brands fa-js-square skill-icon js-color"></i>
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 88%;"></div>
+            </div>
+          </div>
+
+          <!-- Node.js -->
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-header">
+              <i class="fa-brands fa-node-js skill-icon node-color"></i>
+              <span class="skill-name">Node.js</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- Express.js -->
+          <div class="skill-card glass-card" data-category="backend">
+            <div class="skill-header">
+              <i class="fa-solid fa-server skill-icon express-color"></i>
+              <span class="skill-name">Express.js</span>
+              <span class="skill-percent">82%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 82%;"></div>
+            </div>
+          </div>
+
+          <!-- MySQL -->
+          <div class="skill-card glass-card" data-category="database">
+            <div class="skill-header">
+              <i class="fa-solid fa-database skill-icon mysql-color"></i>
+              <span class="skill-name">MySQL</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- MongoDB -->
+          <div class="skill-card glass-card" data-category="database">
+            <div class="skill-header">
+              <i class="fa-brands fa-envira skill-icon mongo-color"></i>
+              <span class="skill-name">MongoDB</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 80%;"></div>
+            </div>
+          </div>
+
+          <!-- Git & GitHub -->
+          <div class="skill-card glass-card" data-category="tools">
+            <div class="skill-header">
+              <i class="fa-brands fa-github skill-icon git-color"></i>
+              <span class="skill-name">Git & GitHub</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- VS Code -->
+          <div class="skill-card glass-card" data-category="tools">
+            <div class="skill-header">
+              <i class="fa-solid fa-laptop-code skill-icon vscode-color"></i>
+              <span class="skill-name">VS Code</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- Responsive Design -->
+          <div class="skill-card glass-card" data-category="tools">
+            <div class="skill-header">
+              <i class="fa-solid fa-mobile-screen skill-icon responsive-color"></i>
+              <span class="skill-name">Responsive Web Design</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 90%;"></div>
+            </div>
+          </div>
+
+          <!-- REST APIs -->
+          <div class="skill-card glass-card" data-category="tools">
+            <div class="skill-header">
+              <i class="fa-solid fa-cloud-arrow-down skill-icon api-color"></i>
+              <span class="skill-name">REST APIs</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 85%;"></div>
+            </div>
+          </div>
+
+          <!-- CRUD Operations -->
+          <div class="skill-card glass-card" data-category="tools">
+            <div class="skill-header">
+              <i class="fa-solid fa-sliders skill-icon crud-color"></i>
+              <span class="skill-name">CRUD Operations & DB Management</span>
+              <span class="skill-percent">88%</span>
+            </div>
+            <div class="skill-progress-wrap">
+              <div class="skill-progress-bar" style="--width: 88%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Learning History</span>
+          <h2 class="section-title">Education Timeline</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="timeline">
+          <!-- BCA Milestone -->
+          <div class="timeline-item left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="timeline-content glass-card scroll-reveal">
+              <div class="timeline-date">2021 - 2024</div>
+              <h3>Bachelor of Computer Applications (BCA)</h3>
+              <h4 class="timeline-institution">UCW College</h4>
+              <p class="timeline-details">
+                Focused heavily on object-oriented programming, databases, web development, and algorithms. Completed the program with a final cumulative CGPA of <strong>7.70 / 10.00</strong>.
+              </p>
+              <div class="timeline-badges">
+                <span class="badge">Computer Science</span>
+                <span class="badge">Software Engineering</span>
+                <span class="badge">Web Technologies</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PUC Milestone -->
+          <div class="timeline-item right">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <div class="timeline-content glass-card scroll-reveal">
+              <div class="timeline-date">2019 - 2021</div>
+              <h3>Pre-University College (PUC)</h3>
+              <h4 class="timeline-institution">Venkateshwara Science Academy</h4>
+              <p class="timeline-details">
+                Majored in PCMC (Physics, Chemistry, Mathematics, Computer Science). Built initial foundation in programming using C++ and binary logic.
+              </p>
+              <div class="timeline-badges">
+                <span class="badge">PCMC</span>
+                <span class="badge">C++ Basics</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Milestone -->
+          <div class="timeline-item left">
+            <div class="timeline-dot">
+              <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="timeline-content glass-card scroll-reveal">
+              <div class="timeline-date">2019</div>
+              <h3>SSLC (10th Standard)</h3>
+              <h4 class="timeline-institution">Yeshwanthpur Public School</h4>
+              <p class="timeline-details">
+                Completed secondary school education with honors, highlighting strong performance in Mathematics, Sciences, and Computers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Portfolio Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: E-Commerce -->
+          <div class="project-card glass-card">
+            <div class="project-img-wrapper">
+              <img src="assets/ecommerce-preview.jpg" alt="E-Commerce Website Showcase" class="project-img">
+              <div class="project-overlay">
+                <div class="overlay-buttons">
+                  <a href="#" class="overlay-btn ripple" onclick="alert('Demo server configuration loading...'); return false;"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                  <a href="https://github.com" target="_blank" class="overlay-btn ripple"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-category">Full Stack E-Commerce</span>
+              <h3 class="project-title">E-Commerce Application</h3>
+              <p class="project-desc">
+                A modern e-commerce application equipped with a customizable product catalog, shopper authorization mechanism, shopping cart state management, product querying, secure mockup checkout UI, and custom analytics dashboard.
+              </p>
+              <div class="project-features">
+                <span><i class="fa-solid fa-check"></i> Interactive Product Catalog</span>
+                <span><i class="fa-solid fa-check"></i> Secure Authentication</span>
+                <span><i class="fa-solid fa-check"></i> Live Admin Dashboard</span>
+              </div>
+              <div class="project-tech-badges">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Express.js</span>
+                <span class="tech-badge">MongoDB</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: Food Management System -->
+          <div class="project-card glass-card">
+            <div class="project-img-wrapper">
+              <img src="assets/food-preview.jpg" alt="Food Management System Showcase" class="project-img">
+              <div class="project-overlay">
+                <div class="overlay-buttons">
+                  <a href="#" class="overlay-btn ripple" onclick="alert('Food System is simulated on local environment.'); return false;"><i class="fa-solid fa-up-right-from-square"></i> Live Demo</a>
+                  <a href="https://github.com" target="_blank" class="overlay-btn ripple"><i class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+              </div>
+            </div>
+            <div class="project-body">
+              <span class="project-category">Web System</span>
+              <h3 class="project-title">Food Management System</h3>
+              <p class="project-desc">
+                An end-to-end management platform for restaurants. Serves customers with an online dining ordering menu interface, while empowering administrators with inventory catalog tracking, orders, and sales performance dashboard.
+              </p>
+              <div class="project-features">
+                <span><i class="fa-solid fa-check"></i> Dynamic Menu Customization</span>
+                <span><i class="fa-solid fa-check"></i> Order Processing Systems</span>
+                <span><i class="fa-solid fa-check"></i> MySQL Relational Schema</span>
+              </div>
+              <div class="project-tech-badges">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Express.js</span>
+                <span class="tech-badge">MySQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Qualifications</span>
+          <h2 class="section-title">Certifications</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="certifications-grid">
+          <!-- Cert 1 -->
+          <div class="cert-card glass-card ripple">
+            <div class="cert-icon-wrapper">
+              <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h3>Full Stack Web Development</h3>
+            <p class="cert-authority">Issued by: Tech Academy (Credential ID: TS-FSWD-2024)</p>
+            <p class="cert-text">
+              Comprehensive specialization covering advanced HTML5/CSS3 layouts, modern JavaScript standards, API routing, middleware integration, and database operations.
+            </p>
+            <div class="cert-footer">
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> May 2024</span>
+              <a href="#" class="btn-link" onclick="alert('Credential link placeholder. Verified status active.'); return false;">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+
+          <!-- Cert 2 -->
+          <div class="cert-card glass-card ripple">
+            <div class="cert-icon-wrapper">
+              <i class="fa-solid fa-database"></i>
+            </div>
+            <h3>SQL & Relational Databases</h3>
+            <p class="cert-authority">Issued by: DB Specialist Board (Credential ID: DB-SQL-8840)</p>
+            <p class="cert-text">
+              Mastered table normalization, complex joins, subqueries, trigger statements, optimization, and transaction handling under MySQL.
+            </p>
+            <div class="cert-footer">
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> Feb 2024</span>
+              <a href="#" class="btn-link" onclick="alert('Credential link placeholder. Verified status active.'); return false;">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+
+          <!-- Cert 3 -->
+          <div class="cert-card glass-card ripple">
+            <div class="cert-icon-wrapper">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Agile Development Concepts</h3>
+            <p class="cert-authority">Issued by: Agile Coalition (Credential ID: AC-SCRUM-2401)</p>
+            <p class="cert-text">
+              Familiarized with scrum frameworks, user story writing, sprint planning, sprint retrospectives, and managing projects using Git methodologies.
+            </p>
+            <div class="cert-footer">
+              <span class="cert-date"><i class="fa-regular fa-calendar"></i> Jan 2024</span>
+              <a href="#" class="btn-link" onclick="alert('Credential link placeholder. Verified status active.'); return false;">Verify <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Milestones</span>
+          <h2 class="section-title">Key Achievements</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="timeline">
+          <!-- Achievement 1 -->
+          <div class="timeline-item left">
+            <div class="timeline-dot bg-badge">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div class="timeline-content glass-card scroll-reveal">
+              <div class="timeline-date">2024</div>
+              <h3>Graduated with High Merit</h3>
+              <h4 class="timeline-institution">UCW College Award</h4>
+              <p class="timeline-details">
+                Ranked in the top 10% of the BCA graduating batch of 2024. Acknowledged by faculty for exceptional academic record and project submissions.
+              </p>
+            </div>
+          </div>
+
+          <!-- Achievement 2 -->
+          <div class="timeline-item right">
+            <div class="timeline-dot bg-badge">
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="timeline-content glass-card scroll-reveal">
+              <div class="timeline-date">2024</div>
+              <h3>Best Project Showcase Nomination</h3>
+              <h4 class="timeline-institution">Academic Expo</h4>
+              <p class="timeline-details">
+                Our E-Commerce project was selected and presented to external industry evaluators during the annual college project demonstration event, receiving special praise for UX and database optimization.
+              </p>
+            </div>
+          </div>
+
+          <!-- Achievement 3 -->
+          <div class="timeline-item left">
+            <div class="timeline-dot bg-badge">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div class="timeline-content glass-card scroll-reveal">
+              <div class="timeline-date">2023</div>
+              <h3>Hackathon Innovation Candidate</h3>
+              <h4 class="timeline-institution">Inter-College Coding Meet</h4>
+              <p class="timeline-details">
+                Part of a 3-member developer team that designed and prototyped a civic issue reporting portal under 24 hours using Node.js and REST API endpoints.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section section-padding scroll-reveal">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something Together</h2>
+          <div class="header-line"></div>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Form -->
+          <div class="contact-form-wrapper glass-card">
+            <h3>Send Me a Message</h3>
+            <form id="contactForm" onsubmit="return handleFormSubmit(event)">
+              <div class="form-group-row">
+                <div class="form-group">
+                  <label for="name">Your Name</label>
+                  <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                  <label for="email">Your Email</label>
+                  <input type="email" id="email" required placeholder="john@example.com">
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" required placeholder="Collaboration Opportunity">
+              </div>
+              <div class="form-group">
+                <label for="message">Your Message</label>
+                <textarea id="message" rows="5" required placeholder="Hi Deepika, I would like to talk about..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-submit ripple">
+                <span>Send Message</span>
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+              <div class="form-alert" id="formAlert"></div>
+            </form>
+          </div>
+
+          <!-- Contact Details and Map -->
+          <div class="contact-details-wrapper">
+            <div class="glass-card contact-info-card">
+              <h3>Contact Details</h3>
+              <div class="info-list">
+                <div class="info-list-item">
+                  <div class="icon-box"><i class="fa-solid fa-envelope"></i></div>
+                  <div>
+                    <span>Email Me</span>
+                    <a href="mailto:deepa@gmail.com">deepa@gmail.com</a>
+                  </div>
+                </div>
+                <div class="info-list-item">
+                  <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                  <div>
+                    <span>Call Me</span>
+                    <a href="tel:+91123456789">+91 123456789</a>
+                  </div>
+                </div>
+                <div class="info-list-item">
+                  <div class="icon-box"><i class="fa-solid fa-location-dot"></i></div>
+                  <div>
+                    <span>Location</span>
+                    <p>Yeshwanthpur, Bengaluru, Karnataka, India</p>
+                  </div>
+                </div>
+              </div>
+              <div class="social-links-title">Find Me Online</div>
+              <div class="social-links">
+                <a href="https://github.com" target="_blank" aria-label="GitHub Profile" class="social-circle"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn Profile" class="social-circle"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://twitter.com" target="_blank" aria-label="Twitter Profile" class="social-circle"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://instagram.com" target="_blank" aria-label="Instagram Profile" class="social-circle"><i class="fa-brands fa-instagram"></i></a>
+              </div>
+            </div>
+
+            <!-- Map Mock / Static Map Placeholder -->
+            <div class="glass-card map-card">
+              <div class="map-overlay">
+                <div class="map-marker-glow"></div>
+                <p><i class="fa-solid fa-location-crosshairs"></i> Yeshwanthpur, Bengaluru</p>
+              </div>
+              <!-- Google Maps Embed Link (Simplified Mock/Stylized representation) -->
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15549.493922851167!2d77.5451670986794!3d13.012217036665796!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d8bc6852bbd%3A0x67db2445b23d940!2sYeswanthpur%2C%20Bengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Location Map Yeshwanthpur Bengaluru">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="logo">
+          <span class="logo-accent">&lt;</span>Deepika<span class="logo-accent">.R /&gt;</span>
+        </a>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
+          <a href="#projects">Projects</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#achievements">Achievements</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Deepika R. All rights reserved. Designed with passion.</p>
+        <div class="social-footer-links">
+          <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://twitter.com" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll to Top Button -->
+  <button id="scrollToTop" class="scroll-to-top-btn" aria-label="Scroll to top of the page">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- External JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - Deepika R | Full Stack Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e293b;
+      --text: #334155;
+      --light-gray: #f1f5f9;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      background: #f8fafc;
+      padding: 40px 20px;
+    }
+
+    .resume-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 50px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .print-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    header {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 25px;
+      margin-bottom: 25px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .contact-info {
+      margin-top: 15px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-item a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .contact-item a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    p.objective {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .skill-category strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .skill-list {
+      font-size: 0.9rem;
+    }
+
+    .project-item {
+      margin-bottom: 15px;
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .project-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .project-tech {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      list-style-type: disc;
+      padding-left: 20px;
+    }
+
+    .project-desc li {
+      margin-bottom: 4px;
+    }
+
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .edu-degree {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .edu-details {
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .edu-meta {
+      text-align: right;
+      font-size: 0.9rem;
+    }
+
+    .lang-list {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+
+    .lang-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .resume-container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .print-btn {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-container">
+    <button class="print-btn" onclick="window.print()">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+        <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+      </svg>
+      Print Resume
+    </button>
+
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Deepika R</h1>
+          <div class="subtitle">Full Stack Developer</div>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div class="contact-item">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-.761-.756zm5.436-.589L18 11.801V4.697l-5.803 3.546z"/>
+          </svg>
+          <a href="mailto:deepa@gmail.com">deepa@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z"/>
+          </svg>
+          <span>+91 123456789</span>
+        </div>
+        <div class="contact-item">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/>
+          </svg>
+          <span>Yeshwanthpur, Karnataka, India</span>
+        </div>
+        <div class="contact-item">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>github.com/Deepika-R-Dev (Placeholder)</span>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Career Objective</h2>
+      <p class="objective">
+        Motivated and enthusiastic BCA graduate seeking an opportunity as a Full Stack Developer. Passionate about building responsive, user-friendly, and scalable web applications while continuously learning modern technologies and best development practices.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-item">
+        <div>
+          <div class="edu-degree">Bachelor of Computer Applications (BCA)</div>
+          <div class="edu-details">UCW College</div>
+        </div>
+        <div class="edu-meta">
+          <strong>Graduation: 2024</strong>
+          <div>CGPA: 7.70 / 10.00</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <strong>Frontend Development:</strong>
+          <div class="skill-list">HTML5, CSS3, JavaScript (ES6+), Responsive Design</div>
+        </div>
+        <div class="skill-category">
+          <strong>Backend & Database:</strong>
+          <div class="skill-list">Node.js, Express.js, MySQL, MongoDB, CRUD Operations</div>
+        </div>
+        <div class="skill-category">
+          <strong>Tools & Version Control:</strong>
+          <div class="skill-list">Git, GitHub, VS Code</div>
+        </div>
+        <div class="skill-category">
+          <strong>Key Concepts:</strong>
+          <div class="skill-list">RESTful APIs, Database Management, Data Structures, Problem Solving</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Academic Projects</h2>
+      
+      <div class="project-item">
+        <div class="project-header">
+          <div class="project-title">E-Commerce Web Application</div>
+          <div class="project-tech">HTML5, CSS3, JS, Node.js, Express.js, MongoDB</div>
+        </div>
+        <ul class="project-desc">
+          <li>Designed and built a responsive product catalog featuring user authentication and search filters.</li>
+          <li>Implemented a persistent shopping cart and secure mockup checkout interface.</li>
+          <li>Developed a modern administrative dashboard to track products and orders using MongoDB.</li>
+        </ul>
+      </div>
+
+      <div class="project-item" style="margin-bottom: 0;">
+        <div class="project-header">
+          <div class="project-title">Food Management System</div>
+          <div class="project-tech">HTML5, CSS3, JS, Node.js, Express.js, MySQL</div>
+        </div>
+        <ul class="project-desc">
+          <li>Created a customer-facing menu and ordering platform linked to a relational database.</li>
+          <li>Built an admin control panel for menu customization and order tracking.</li>
+          <li>Designed normalized schema in MySQL for structured storage of food orders and customer profiles.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul style="padding-left: 20px; font-size: 0.9rem;">
+        <li style="margin-bottom: 4px;"><strong>Full Stack Web Development</strong> – Certification (Placeholder)</li>
+        <li style="margin-bottom: 4px;"><strong>Database Systems & SQL</strong> – Certification (Placeholder)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <div class="lang-list">
+        <div class="lang-item">
+          <strong>English</strong> (Professional)
+        </div>
+        <div class="lang-item">
+          <strong>Kannada</strong> (Native)
+        </div>
+        <div class="lang-item">
+          <strong>Hindi</strong> (Conversational)
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
